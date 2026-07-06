@@ -8,19 +8,44 @@ import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { Providers } from "@/components/providers";
 import "./globals.css";
 
+const ogImage = {
+  url: LOGOS.main,
+  width: 1200,
+  height: 630,
+  alt: SITE.name,
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: `${SITE.name} | 부산·경남 철거 전문`, template: `%s | ${SITE.name}` },
+  title: {
+    default: SITE.title,
+    template: `%s | ${SITE.name}`,
+  },
   description: SITE.description,
   keywords: [...SITE.keywords],
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  manifest: "/site.webmanifest",
   openGraph: {
     type: "website",
     locale: "ko_KR",
     url: SITE.url,
     siteName: SITE.name,
-    title: `${SITE.name} | 부산·경남 철거 전문`,
+    title: SITE.title,
     description: SITE.description,
-    images: [{ url: LOGOS.main, width: 1200, height: 630, alt: SITE.name }],
+    images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE.title,
+    description: SITE.description,
+    images: [LOGOS.main],
   },
   robots: { index: true, follow: true },
   alternates: { canonical: SITE.url },
@@ -43,6 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               telephone: SITE.phone,
               address: { "@type": "PostalAddress", addressLocality: "부산광역시", addressCountry: "KR" },
               areaServed: ["부산광역시", "경상남도"],
+              image: `${SITE.url}${LOGOS.main}`,
             }),
           }}
         />

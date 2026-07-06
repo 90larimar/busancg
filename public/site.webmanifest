@@ -1,0 +1,23 @@
+{
+  "name": "철거의 모든것",
+  "short_name": "철거의 모든것",
+  "description": "부산·경남 철거 전문기업 철거의 모든것. 상가철거, 사무실철거, 원상복구, 폐기물처리, 철거지원금까지 원스톱 서비스.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1a1a1a",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
