@@ -1,0 +1,38 @@
+[
+  {
+    "id": "1",
+    "title": "해운대 상가 철거",
+    "location": "부산 해운대구",
+    "category": "상가철거",
+    "beforeImage": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80",
+    "afterImage": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=80",
+    "createdAt": "2025-12-01"
+  },
+  {
+    "id": "2",
+    "title": "수영동 사무실 원상복구",
+    "location": "부산 수영구",
+    "category": "원상복구",
+    "beforeImage": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
+    "afterImage": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&q=80",
+    "createdAt": "2025-11-15"
+  },
+  {
+    "id": "3",
+    "title": "김해 공장 철거",
+    "location": "경남 김해시",
+    "category": "폐기물처리",
+    "beforeImage": "https://images.unsplash.com/photo-1581094794329-cd9f75d5c2f2?w=800&q=80",
+    "afterImage": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=80",
+    "createdAt": "2025-10-20"
+  },
+  {
+    "id": "4",
+    "title": "서면 카페 인테리어 철거",
+    "location": "부산 부산진구",
+    "category": "상가철거",
+    "beforeImage": "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&q=80",
+    "afterImage": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80",
+    "createdAt": "2025-09-08"
+  }
+]

@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #fdba2d;
+    --color-secondary: #111111;
+    --color-background: #ffffff;
+    --color-accent: #f7f7f7;
+    --color-muted: #6b7280;
+    --color-border: #e5e7eb;
+    --container: 1280px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-white text-secondary antialiased;
+    font-feature-settings: "ss01", "ss02";
+  }
+
+  ::selection {
+    @apply bg-primary/30 text-secondary;
+  }
+}
+
+@layer components {
+  .container-main {
+    @apply mx-auto w-full max-w-[1280px] px-5 md:px-8 lg:px-10;
+  }
+
+  .section-y {
+    @apply py-24 md:py-32 lg:py-36;
+  }
+
+  .heading-display {
+    @apply text-4xl font-bold tracking-tight text-secondary md:text-5xl lg:text-6xl;
+    letter-spacing: -0.03em;
+  }
+
+  .heading-section {
+    @apply text-3xl font-bold tracking-tight text-secondary md:text-4xl lg:text-[2.75rem];
+    letter-spacing: -0.025em;
+  }
+
+  .text-body {
+    @apply text-base leading-relaxed text-muted md:text-lg;
+  }
+
+  .text-label {
+    @apply text-xs font-semibold uppercase tracking-[0.12em] text-primary;
+  }
+
+  .card-premium {
+    @apply rounded-2xl border border-border/80 bg-white shadow-sm transition-all duration-500;
+  }
+
+  .card-premium:hover {
+    @apply border-primary/15 shadow-md;
+  }
+
+  .glass-light {
+    @apply rounded-2xl border border-white/60 bg-white/80 shadow-lg backdrop-blur-xl;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-secondary transition-all duration-300 hover:bg-[#f5b01a] hover:shadow-lg hover:shadow-primary/25 active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-border bg-white px-7 py-3.5 text-sm font-semibold text-secondary transition-all duration-300 hover:border-secondary/20 hover:bg-accent active:scale-[0.98];
+  }
+
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-secondary px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-secondary/90 active:scale-[0.98];
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-border bg-white px-4 py-3.5 text-sm text-secondary outline-none transition-all duration-200 placeholder:text-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/20;
+  }
+
+  .admin-input {
+    @apply input-field;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
