@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { ChannelButton } from "@/components/ui/channel-button";
 import { Logo } from "@/components/ui/logo";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
-import { Menu, Phone, X } from "lucide-react";
+import { Menu, MapPin, Phone, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Container } from "@/components/ui/layout";
@@ -111,6 +111,17 @@ export function Header() {
             >
               {CHANNEL_LABELS.blogPrimary}
             </ChannelButton>
+            <p className="flex items-start gap-2 px-4 pt-2 text-xs text-muted">
+              <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
+              <a
+                href={SITE.maps.googleUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-secondary"
+              >
+                {SITE.address}
+              </a>
+            </p>
           </div>
         </nav>
       </motion.div>

@@ -65,7 +65,15 @@ export function Footer() {
                 </a>
               </li>
               <li className="flex items-start gap-3 text-sm text-white/50">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0" /> {SITE.address}
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
+                <a
+                  href={SITE.maps.googleUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-primary"
+                >
+                  {SITE.address}
+                </a>
               </li>
             </ul>
             <div className="mt-6 flex flex-col gap-2">

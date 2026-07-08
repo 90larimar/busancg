@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "fs/promises";
+import { mkdir, readFile, writeFile } from "fs/promises";
 import path from "path";
 import { fileURLToPath } from "url";
 import sharp from "sharp";
@@ -7,7 +7,10 @@ import pngToIco from "png-to-ico";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, "..");
 const publicDir = path.join(root, "public");
-const source = path.join(publicDir, "assets", "images", "철모로고 (4).png");
+const source = path.join(publicDir, "favicon-source.png");
+
+const SITE_TITLE = "철거의 모든것 | 부산·경남 철거 전문";
+const SITE_DESCRIPTION = "부산·경남 철거, 원상복구, 상가철거, 폐기물처리 전문.";
 
 const sizes = {
   favicon16: 16,
@@ -15,7 +18,16 @@ const sizes = {
   apple: 180,
 };
 
+function withVersion(assetPath, version) {
+  return `${assetPath}?v=${version}`;
+}
+
 async function main() {
+  const config = JSON.parse(
+    await readFile(path.join(root, "favicon.config.json"), "utf8")
+  );
+  const version = config.version;
+
   await mkdir(publicDir, { recursive: true });
 
   const favicon16 = await sharp(source).resize(sizes.favicon16, sizes.favicon16).png().toBuffer();
@@ -32,21 +44,20 @@ async function main() {
   const manifest = {
     name: "철거의 모든것",
     short_name: "철거의 모든것",
-    description:
-      "부산·경남 철거 전문기업 철거의 모든것. 상가철거, 사무실철거, 원상복구, 폐기물처리, 철거지원금까지 원스톱 서비스.",
+    description: SITE_DESCRIPTION,
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#1a1a1a",
+    background_color: "#000000",
+    theme_color: "#000000",
     lang: "ko",
     icons: [
       {
-        src: "/favicon-32x32.png",
+        src: withVersion("/favicon-32x32.png", version),
         sizes: "32x32",
         type: "image/png",
       },
       {
-        src: "/apple-touch-icon.png",
+        src: withVersion("/apple-touch-icon.png", version),
         sizes: "180x180",
         type: "image/png",
         purpose: "any maskable",
@@ -60,7 +71,9 @@ async function main() {
     "utf8"
   );
 
-  console.log("Generated favicon.ico, apple-touch-icon.png, site.webmanifest");
+  console.log(`Generated favicon assets from ${path.basename(source)}`);
+  console.log(`Cache bust version: ${version}`);
+  console.log(`Title: ${SITE_TITLE}`);
 }
 
 main().catch((error) => {

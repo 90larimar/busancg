@@ -95,7 +95,7 @@ export function Contact() {
 
               <div className="grid gap-5 sm:grid-cols-2">
                 {field("주소 *", (
-                  <input {...register("address")} className="input-field" placeholder="부산 해운대구 ..." />
+                  <input {...register("address")} className="input-field" placeholder="부산 연제구 ..." />
                 ), errors.address?.message)}
                 {field("평수", (
                   <input {...register("area")} className="input-field" placeholder="예: 33평" />
@@ -196,6 +196,17 @@ export function Contact() {
             <div className="space-y-6">
               <div className="card-premium p-8">
                 <h3 className="text-lg font-semibold text-secondary">빠른 상담</h3>
+                <p className="mt-3 flex items-start gap-2 text-sm text-muted">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                  <a
+                    href={SITE.maps.googleUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-secondary"
+                  >
+                    {SITE.address}
+                  </a>
+                </p>
                 <div className="mt-6 space-y-3">
                   <ChannelButton
                     href={`tel:${SITE.phoneTel}`}
@@ -223,7 +234,7 @@ export function Contact() {
                   <span className="text-sm font-semibold text-secondary">오시는 길</span>
                 </div>
                 <div className="aspect-video bg-accent">
-                  <iframe title="Google Maps" src="https://maps.google.com/maps?q=부산광역시+해운대구&output=embed" className="h-full w-full border-0" loading="lazy" />
+                  <iframe title="Google Maps" src={SITE.maps.googleEmbed} className="h-full w-full border-0" loading="lazy" />
                 </div>
               </div>
               <div className="card-premium overflow-hidden">
@@ -232,7 +243,7 @@ export function Contact() {
                   <span className="text-sm font-semibold text-secondary">네이버 지도</span>
                 </div>
                 <div className="aspect-video bg-accent">
-                  <iframe title="Naver Map" src="https://map.naver.com/v5/embed/search/부산광역시%20해운대구" className="h-full w-full border-0" loading="lazy" />
+                  <iframe title="Naver Map" src={SITE.maps.naverEmbed} className="h-full w-full border-0" loading="lazy" />
                 </div>
               </div>
             </div>

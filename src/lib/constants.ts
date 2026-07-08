@@ -1,19 +1,25 @@
 export const SITE = {
   name: "철거의 모든것",
-  title: "철거의 모든것 | 부산·경남 철거 전문기업",
+  title: "철거의 모든것 | 부산·경남 철거 전문",
   domain: "busancg.com",
   url: "https://busancg.com",
   phone: "010-2968-2914",
   phoneTel: "01029682914",
   email: "contact@busancg.com",
   adminEmail: "contact@busancg.com",
-  address: "부산광역시 수영구 감포로72번길 13, 1층 좌측(민락동)",
+  address: "부산광역시 연제구 과정로283번나길 31, 1층",
+  maps: {
+    googleEmbed:
+      "https://maps.google.com/maps?q=부산광역시+연제구+과정로283번나길+31&output=embed",
+    googleUrl: "https://maps.google.com/maps?q=부산광역시+연제구+과정로283번나길+31",
+    naverEmbed:
+      "https://map.naver.com/v5/embed/search/부산광역시%20연제구%20과정로283번나길%2031",
+  },
   businessNumber: "609-32-93044",
   bank: "BNK 부산은행",
   bankAccount: "101-2091-0157-00",
   bankHolder: "철거의모든것(철모) 심기헌",
-  description:
-    "부산·경남 철거 전문기업 철거의 모든것. 상가철거, 사무실철거, 원상복구, 폐기물처리, 철거지원금까지 원스톱 서비스.",
+  description: "부산·경남 철거, 원상복구, 상가철거, 폐기물처리 전문.",
   keywords: [
     "부산철거",
     "부산상가철거",
