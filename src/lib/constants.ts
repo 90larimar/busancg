@@ -127,7 +127,7 @@ export const SERVICE_CARDS = [
 ] as const;
 
 export const PROCESS_STEPS = [
-  { step: "01", title: "문의", description: "전화·카카오·온라인 무료 상담" },
+  { step: "01", title: "문의", description: "전화·카카오톡 무료 상담" },
   { step: "02", title: "현장방문", description: "전문가 직접 방문·현장 파악" },
   { step: "03", title: "견적", description: "투명하고 정확한 견적서 제공" },
   { step: "04", title: "철거", description: "안전 관리 하에 신속 시공" },
