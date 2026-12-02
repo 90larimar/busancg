@@ -22,7 +22,7 @@ export function CTA() {
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <ChannelButton href={socialLinks.kakaoChannel} variant="kakao" className="!px-8 !py-4">
-              무료 견적 신청
+              카카오톡 견적 상담
               <ArrowRight className="h-4 w-4" />
             </ChannelButton>
             <ChannelButton
